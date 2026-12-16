@@ -1,0 +1,6 @@
+{
+  "name": "watamu-kings",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node site/build.js" }
+}
