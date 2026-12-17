@@ -22,7 +22,9 @@ const safariStops = [
   ['Maasai Mara', 'Grasslands and river valleys', 'The Mara is a good starting point if you want wide-open wildlife country. Compare a reserve stay with a conservancy base and give yourself time for more than one drive. Migration routes and river crossings are never guaranteed.', 'maasai-mara'],
   ['Amboseli', 'Wetlands in the shadow of Kilimanjaro', 'Come for elephant habitat and a striking shift from open flats to wetlands. Clear mountain views depend on the weather, so build in time for different light and conditions. An Amboseli stay can pair with time on the north coast.', guides.Amboseli.image],
   ['Tsavo', 'Tsavo East: open country', 'Red-earth tracks, the Galana River and wide-open vistas give Tsavo East its distinct character. Consider an overnight or longer if coming from the coast, and choose your lodge around the gate you’ll actually use.', guides.Tsavo.image],
-  ['Tsavo', 'Tsavo West: springs and lava fields', 'Rocky hills, volcanic terrain and Mzima Springs make Tsavo West more than a game-drive destination. Thicker vegetation can make viewing different from the open east. Stay close to the areas you’re most looking forward to exploring.'],
+  ['Tsavo', 'Tsavo West: springs and lava fields',
+'Rocky hills, volcanic terrain and Mzima Springs make Tsavo West more than a game-drive destination. Thicker vegetation can make viewing different from the open east. Stay close to the areas you’re most looking forward to exploring.',
+'tsavo-west'],
   ['Samburu', 'Northern Kenya’s dry-country wildlife', 'Follow the Ewaso Nyiro through a markedly drier landscape. Samburu is a strong choice for travellers interested in northern species and a quieter-paced itinerary focused on a distinct habitat.', guides.Samburu.image],
 ];
 
