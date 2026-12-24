@@ -9,9 +9,11 @@ const departure = form.elements.namedItem('departure');
 const message = form.elements.namedItem('message');
 const parameters = new URLSearchParams(location.search);
 let pending = false;
+const buttonText = label.textContent;
 
 function prefill() {
   const enquiry = form.elements.namedItem('holiday_type');
+  if (!enquiry) return;
   const type = Array.from(enquiry.options).find((option) => option.dataset.holiday === parameters.get('holiday'));
   const destination = form.elements.namedItem('destination');
   const selection = parameters.get('destination');
@@ -32,12 +34,16 @@ function setStatus(text, state) {
 function setPending(value) {
   pending = value;
   submit.disabled = value;
-  label.textContent = value ? 'Sending enquiry…' : 'Send enquiry';
+  label.textContent = value ? 'Sending…' : buttonText;
   spinner.hidden = !value;
   arrow.hidden = value;
 }
 
 prefill();
+// "Request price" on a card selects that item in the form below.
+document.querySelectorAll('[data-item]').forEach((link) => link.addEventListener('click', () => {
+  form.elements.namedItem('rental_item').value = link.dataset.item;
+}));
 arrival.addEventListener('input', validateDates);
 departure.addEventListener('input', validateDates);
 message.addEventListener('input', () => message.setCustomValidity(''));
