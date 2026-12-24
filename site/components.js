@@ -8,7 +8,7 @@ export const destinationPaths = {
 export const nav = [
   ['Home', '/'], ['Safaris', '/safaris/'], ['Beach Holidays', '/beach-holidays/'],
   ['Experiences', '/experiences/'], ['Safari & Beach', '/safari-and-beach/'],
-  ['Destinations', '/destinations/'], ['About Us', '/about/'], ['Contact', '/contact/'],
+  ['Destinations', '/destinations/'], ['Rent', '/rent/'], ['About Us', '/about/'], ['Contact', '/contact/'],
 ];
 
 const paths = {
