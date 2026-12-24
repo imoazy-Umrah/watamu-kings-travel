@@ -21,8 +21,8 @@ function structuredData(page) {
   const canonical = `${domain}${page.url}`;
   const home = page.url === '/';
   const destination = Object.entries(destinationPaths).find(([, slug]) => page.url === `/destinations/${slug}/`);
-  const label = destination?.[0] || nav.find(([, href]) => href === page.url)?.[0] || page.title.split(' | ')[0];
-  const crumbs = [['Home', '/'], ...(destination ? [['Destinations', '/destinations/']] : []), [label, page.url]];
+  const label = page.crumb || destination?.[0] || nav.find(([, href]) => href === page.url)?.[0] || page.title.split(' | ')[0];
+  const crumbs = [['Home', '/'], ...(destination ? [['Destinations', '/destinations/']] : []), ...(page.parent ? [page.parent] : []), [label, page.url]];
   const graph = [
     { '@type': 'Organization', '@id': `${domain}/#organization`, name: siteName, url: `${domain}/`, logo: `${domain}${SITE_CONFIG.logo}`, email: SITE_CONFIG.email },
     { '@type': 'WebSite', '@id': `${domain}/#website`, name: siteName, url: `${domain}/`, description: siteDescription, publisher: { '@id': `${domain}/#organization` }, inLanguage: 'en' },
@@ -55,7 +55,7 @@ function render(page) {
   <link rel="preload" href="/assets/fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
   ${page.url === '/' ? '<link rel="preload" href="/assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>' : ''}
   <script src="/js/main.js" defer></script>
-  ${page.url === '/contact/' ? '<script src="/js/forms.js" defer></script>' : ''}
+  ${page.url === '/contact/' || page.form ? '<script src="/js/forms.js" defer></script>' : ''}
 </head>
 <body>${header(page.url)}<main id="main">${page.body()}</main>${footer(page.url)}</body>
 </html>`;
