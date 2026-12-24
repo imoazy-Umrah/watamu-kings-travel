@@ -241,7 +241,7 @@ ul,ol {margin:0;padding:0}
 .socials {margin-top:1rem}
 .socials a {display:grid;place-items:center;min-width:38px;min-height:38px;border:1px solid #ebc77e60}
 
-@media (max-width: 1090px) {
+@media (max-width: 1200px) {
   :root {--header-height:69px}
   .site-header:has(.menu-toggle[hidden]) {position:static}
   .header-inner {flex-wrap:wrap;gap:0}
