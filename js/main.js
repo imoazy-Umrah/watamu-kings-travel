@@ -2,7 +2,7 @@ const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('#navigation');
 const destinationButton = document.querySelector('.destination-toggle');
 const destinationLinks = document.querySelector('#destination-links');
-const smallScreen = matchMedia('(max-width: 1090px)');
+const smallScreen = matchMedia('(max-width: 1200px)');
 
 function setDestinations(open) {
   destinationButton.setAttribute('aria-expanded', String(open));
